@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: piso-compartido
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: ./db/piso.db
+    disk:
+      name: db
+      mountPath: /opt/render/project/src/db
+      sizeGB: 1
